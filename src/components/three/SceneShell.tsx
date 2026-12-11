@@ -300,7 +300,7 @@ export function CadViewportCanvas({
     <WebGLErrorBoundary fallback={fallback}>
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1.5, 2]}
         camera={{ position: cameraPosition, fov, near: 0.1, far: 300 }}
         gl={{
           antialias: true,

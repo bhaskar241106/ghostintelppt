@@ -262,7 +262,10 @@ export function useSilkscreenTexture(
     const ctx = canvas.getContext("2d");
     if (ctx) draw(ctx, width, height);
     const texture = new THREE.CanvasTexture(canvas);
-    texture.anisotropy = 8;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 16;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
     texture.needsUpdate = true;
     return texture;
     // eslint-disable-next-line react-hooks/exhaustive-deps
