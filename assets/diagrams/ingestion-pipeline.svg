@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1D2024" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F05E29"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A8D91"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0B0C0D"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="48" y="48" fill="#F05E29" font-family="monospace" font-size="13" letter-spacing="2">GHOST INTEL // ENGINEERING DIAGRAM</text>
+  <text x="48" y="84" fill="#F3F2EE" font-family="sans-serif" font-size="28" font-weight="700">Six-Stage Deterministic CSV Ingestion Pipeline</text>
+  <text x="48" y="110" fill="#8A8D91" font-family="monospace" font-size="13">Verified against src/lib/pipeline/{hash,csv-parser,normalize,auth-classifier,aggregate,ingest-service}.ts</text>
+  <line x1="48" y1="128" x2="1232" y2="128" stroke="#24272B" stroke-width="1.5"/>
+
+    <rect x="56" y="210" width="176" height="230" fill="#131517" stroke="#D99621" stroke-width="2"/>
+    <rect x="56" y="210" width="176" height="32" fill="#D99621"/>
+    <text x="68" y="231" fill="#0B0C0D" font-family="monospace" font-size="12" font-weight="700">STG-01</text>
+    <text x="68" y="274" fill="#F3F2EE" font-family="sans-serif" font-size="15" font-weight="700">File Fingerprint</text>
+    <text x="68" y="302" fill="#F05E29" font-family="monospace" font-size="11">sha256Hex(fileBytes)</text>
+    <text x="68" y="340" fill="#8A8D91" font-family="sans-serif" font-size="12">Blocks exact file re-uploa</text>
+    <text x="68" y="358" fill="#8A8D91" font-family="sans-serif" font-size="12">d per workspace</text>
+    <line x1="232" y1="325" x2="252" y2="325" stroke="#F05E29" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="252" y="210" width="176" height="230" fill="#131517" stroke="#24272B" stroke-width="2"/>
+    <rect x="252" y="210" width="176" height="32" fill="#24272B"/>
+    <text x="264" y="231" fill="#0B0C0D" font-family="monospace" font-size="12" font-weight="700">STG-02</text>
+    <text x="264" y="274" fill="#F3F2EE" font-family="sans-serif" font-size="15" font-weight="700">RFC-4180 Parse</text>
+    <text x="264" y="302" fill="#F05E29" font-family="monospace" font-size="11">splitCsvLine + WiGLE</text>
+    <text x="264" y="340" fill="#8A8D91" font-family="sans-serif" font-size="12">Quoted commas, aliases, re</text>
+    <text x="264" y="358" fill="#8A8D91" font-family="sans-serif" font-size="12">jected rows</text>
+    <line x1="428" y1="325" x2="448" y2="325" stroke="#F05E29" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="448" y="210" width="176" height="230" fill="#131517" stroke="#24272B" stroke-width="2"/>
+    <rect x="448" y="210" width="176" height="32" fill="#24272B"/>
+    <text x="460" y="231" fill="#0B0C0D" font-family="monospace" font-size="12" font-weight="700">STG-03</text>
+    <text x="460" y="274" fill="#F3F2EE" font-family="sans-serif" font-size="15" font-weight="700">Normalization</text>
+    <text x="460" y="302" fill="#F05E29" font-family="monospace" font-size="11">MAC / SSID / GPS</text>
+    <text x="460" y="340" fill="#8A8D91" font-family="sans-serif" font-size="12">AA:BB:CC:DD:EE:FF & reject</text>
+    <text x="460" y="358" fill="#8A8D91" font-family="sans-serif" font-size="12"> (0,0) GPS</text>
+    <line x1="624" y1="325" x2="644" y2="325" stroke="#F05E29" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="644" y="210" width="176" height="230" fill="#131517" stroke="#D99621" stroke-width="2"/>
+    <rect x="644" y="210" width="176" height="32" fill="#D99621"/>
+    <text x="656" y="231" fill="#0B0C0D" font-family="monospace" font-size="12" font-weight="700">STG-04</text>
+    <text x="656" y="274" fill="#F3F2EE" font-family="sans-serif" font-size="15" font-weight="700">Obs Fingerprint</text>
+    <text x="656" y="302" fill="#F05E29" font-family="monospace" font-size="11">SHA-256 Row Hash</text>
+    <text x="656" y="340" fill="#8A8D91" font-family="sans-serif" font-size="12">Deduplicates rows; retains</text>
+    <text x="656" y="358" fill="#8A8D91" font-family="sans-serif" font-size="12"> history</text>
+    <line x1="820" y1="325" x2="840" y2="325" stroke="#F05E29" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="840" y="210" width="176" height="230" fill="#131517" stroke="#3E8262" stroke-width="2"/>
+    <rect x="840" y="210" width="176" height="32" fill="#3E8262"/>
+    <text x="852" y="231" fill="#0B0C0D" font-family="monospace" font-size="12" font-weight="700">STG-05</text>
+    <text x="852" y="274" fill="#F3F2EE" font-family="sans-serif" font-size="15" font-weight="700">Auth Classifier</text>
+    <text x="852" y="302" fill="#F05E29" font-family="monospace" font-size="11">Conservative Rules</text>
+    <text x="852" y="340" fill="#8A8D91" font-family="sans-serif" font-size="12">[ESS] alone = UNKNOWN (nev</text>
+    <text x="852" y="358" fill="#8A8D91" font-family="sans-serif" font-size="12">er OPEN)</text>
+    <line x1="1016" y1="325" x2="1036" y2="325" stroke="#F05E29" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="1036" y="210" width="176" height="230" fill="#131517" stroke="#24272B" stroke-width="2"/>
+    <rect x="1036" y="210" width="176" height="32" fill="#24272B"/>
+    <text x="1048" y="231" fill="#0B0C0D" font-family="monospace" font-size="12" font-weight="700">STG-06</text>
+    <text x="1048" y="274" fill="#F3F2EE" font-family="sans-serif" font-size="15" font-weight="700">BSSID Persist</text>
+    <text x="1048" y="302" fill="#F05E29" font-family="monospace" font-size="11">Upsert + Chunks</text>
+    <text x="1048" y="340" fill="#8A8D91" font-family="sans-serif" font-size="12">auth_changed, ssid_collisi</text>
+    <text x="1048" y="358" fill="#8A8D91" font-family="sans-serif" font-size="12">on, 500/batch</text>
+    
+
+    <rect x="56" y="485" width="1156" height="125" fill="#131517" stroke="#24272B" stroke-width="1.5"/>
+    <text x="80" y="518" fill="#D99621" font-family="monospace" font-size="13" font-weight="700">DUAL-FINGERPRINT DISTINCTION</text>
+    <text x="80" y="546" fill="#F3F2EE" font-family="monospace" font-size="12">• STG-01 File SHA-256: unique (workspace_id, sha256) on import_files — prevents identical file re-ingestion.</text>
+    <text x="80" y="570" fill="#F3F2EE" font-family="monospace" font-size="12">• STG-04 Observation SHA-256: bssid | observedAt | channel | rssi | lat(7dp) | lon(7dp) | rawAuthMode — deduplicates repeated rows.</text>
+    <text x="80" y="594" fill="#3E8262" font-family="monospace" font-size="12">• STG-05 Conservative Rule: [ESS] alone -&gt; UNKNOWN | OWE -&gt; ENHANCED_OPEN | WEP/WPA1 -&gt; PROTECTED + DEPRECATED_CRYPTO.</text>
+  <text x="48" y="692" fill="#5F6368" font-family="monospace" font-size="11">OBSERVE. STRUCTURE. UNDERSTAND. · SOURCE-VERIFIED AGAINST ghostesp/Ghost</text>
+</svg>

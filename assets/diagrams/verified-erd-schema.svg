@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1D2024" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F05E29"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A8D91"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0B0C0D"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="48" y="48" fill="#F05E29" font-family="monospace" font-size="13" letter-spacing="2">GHOST INTEL // ENGINEERING DIAGRAM</text>
+  <text x="48" y="84" fill="#F3F2EE" font-family="sans-serif" font-size="28" font-weight="700">Verified 10-Table PostgreSQL & Supabase ERD</text>
+  <text x="48" y="110" fill="#8A8D91" font-family="monospace" font-size="13">Derived directly from supabase/migrations/0001_initial_schema.sql (10 tables, 12 indexes, RLS enabled)</text>
+  <line x1="48" y1="128" x2="1232" y2="128" stroke="#24272B" stroke-width="1.5"/>
+
+    <rect x="56" y="160" width="260" height="115" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="56" y="160" width="260" height="28" fill="#2B5B44"/>
+    <text x="68" y="179" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.profiles</text>
+    <text x="68" y="214" fill="#F3F2EE" font-family="monospace" font-size="11">PK id (uuid -> auth.users) | email, callsign</text>
+    <text x="68" y="232" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="68" y="261" fill="#F05E29" font-family="monospace" font-size="10">RLS: id = auth.uid()</text>
+
+    <rect x="356" y="160" width="260" height="115" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="356" y="160" width="260" height="28" fill="#2B5B44"/>
+    <text x="368" y="179" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.workspaces</text>
+    <text x="368" y="214" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | UNIQUE slug | FK created_by</text>
+    <text x="368" y="232" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="368" y="261" fill="#F05E29" font-family="monospace" font-size="10">RLS: is_workspace_member</text>
+
+    <rect x="656" y="160" width="270" height="115" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="656" y="160" width="270" height="28" fill="#2B5B44"/>
+    <text x="668" y="179" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.workspace_members</text>
+    <text x="668" y="214" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK workspace_id, user_id | role</text>
+    <text x="668" y="232" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="668" y="261" fill="#F05E29" font-family="monospace" font-size="10">UNIQUE (workspace_id, user_id)</text>
+
+    <rect x="56" y="315" width="260" height="120" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="56" y="315" width="260" height="28" fill="#2B5B44"/>
+    <text x="68" y="334" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.surveys</text>
+    <text x="68" y="369" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK workspace_id | name, started_at</text>
+    <text x="68" y="387" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="68" y="421" fill="#F05E29" font-family="monospace" font-size="10">RLS: workspace scoped</text>
+
+    <rect x="356" y="315" width="260" height="120" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="356" y="315" width="260" height="28" fill="#2B5B44"/>
+    <text x="368" y="334" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.scan_batches</text>
+    <text x="368" y="369" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK workspace_id, survey_id</text>
+    <text x="368" y="387" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="368" y="421" fill="#F05E29" font-family="monospace" font-size="10">device_source: GhostESP Companion</text>
+
+    <rect x="656" y="315" width="270" height="120" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="656" y="315" width="270" height="28" fill="#2B5B44"/>
+    <text x="668" y="334" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.import_files</text>
+    <text x="668" y="369" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK survey_id, scan_batch_id | sha256</text>
+    <text x="668" y="387" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="668" y="421" fill="#F05E29" font-family="monospace" font-size="10">UNIQUE (workspace_id, sha256)</text>
+
+    <rect x="966" y="315" width="260" height="120" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="966" y="315" width="260" height="28" fill="#2B5B44"/>
+    <text x="978" y="334" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.processing_events</text>
+    <text x="978" y="369" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK import_file_id | severity, code</text>
+    <text x="978" y="387" fill="#8A8D91" font-family="monospace" font-size="11"></text>
+    <text x="978" y="421" fill="#F05E29" font-family="monospace" font-size="10">Audit trail for warnings/rejects</text>
+
+    <rect x="56" y="480" width="360" height="150" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="56" y="480" width="360" height="28" fill="#2B5B44"/>
+    <text x="68" y="499" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.access_points</text>
+    <text x="68" y="534" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK workspace_id | bssid, primary_ssi</text>
+    <text x="68" y="552" fill="#8A8D91" font-family="monospace" font-size="11">d, auth_classification, auth_changed, ssid_collision</text>
+    <text x="68" y="616" fill="#F05E29" font-family="monospace" font-size="10">UNIQUE (workspace_id, bssid)</text>
+
+    <rect x="456" y="480" width="470" height="150" fill="#131517" stroke="#3E8262" stroke-width="1.5"/>
+    <rect x="456" y="480" width="470" height="28" fill="#2B5B44"/>
+    <text x="468" y="499" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.observations</text>
+    <text x="468" y="534" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK access_point_id, import_file_id, </text>
+    <text x="468" y="552" fill="#8A8D91" font-family="monospace" font-size="11">survey_id | rssi, lat, lon, accuracy_meters, raw_record</text>
+    <text x="468" y="616" fill="#F05E29" font-family="monospace" font-size="10">UNIQUE (workspace_id, survey_id, obs_fingerprint)</text>
+
+    <rect x="966" y="480" width="260" height="150" fill="#131517" stroke="#D99621" stroke-width="1.5"/>
+    <rect x="966" y="480" width="260" height="28" fill="#D99621"/>
+    <text x="978" y="499" fill="#F3F2EE" font-family="monospace" font-size="12" font-weight="700">public.lab_tests (ISOLATED)</text>
+    <text x="978" y="534" fill="#F3F2EE" font-family="monospace" font-size="11">PK id | FK workspace_id | target_bssid, pmf_</text>
+    <text x="978" y="552" fill="#8A8D91" font-family="monospace" font-size="11">policy, pmf_evidence</text>
+    <text x="978" y="616" fill="#F05E29" font-family="monospace" font-size="10">NEVER mixed with passive telemetry</text>
+
+    <rect x="966" y="160" width="260" height="115" fill="#131517" stroke="#24272B" stroke-width="1.5"/>
+    <text x="980" y="188" fill="#F05E29" font-family="monospace" font-size="11" font-weight="700">SUPABASE PLATFORM ROLES</text>
+    <text x="980" y="210" fill="#F3F2EE" font-family="monospace" font-size="11">• PostgreSQL = Source of Truth</text>
+    <text x="980" y="230" fill="#F3F2EE" font-family="monospace" font-size="11">• Auth + PostgREST + RLS SQL</text>
+    <text x="980" y="250" fill="#D99621" font-family="monospace" font-size="10">• Local IndexedDB active now</text>
+  <text x="48" y="692" fill="#5F6368" font-family="monospace" font-size="11">OBSERVE. STRUCTURE. UNDERSTAND. · SOURCE-VERIFIED AGAINST ghostesp/Ghost</text>
+</svg>
